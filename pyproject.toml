@@ -29,6 +29,7 @@ dev = [
     "pytest-cov>=7.0.0",
     "pre-commit>=4.3.0",
     "ruff>=0.13.2",
+    "ty>=1.0.0",
 ]
 
 [project.urls]
@@ -48,6 +49,9 @@ markers = [
 ]
 testpaths = ["tests"]
 pythonpath = ["src"]
+
+[tool.ty.src]
+include = ["src"]
 
 # Ruff configuration
 [tool.ruff]
