@@ -2,7 +2,14 @@
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from pydantic import AnyUrl, BaseModel, ConfigDict, Field, RootModel, field_serializer
+
+if TYPE_CHECKING:
+    from jsonstat_validator.models.collection import Collection
+    from jsonstat_validator.models.dataset import Dataset
+    from jsonstat_validator.models.dimension import Dimension
 
 
 class JSONStatBaseModel(BaseModel):
@@ -24,7 +31,6 @@ class JSONStatBaseModel(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
         serialize_by_alias=True,
-        serialize_by_name=True,
         validate_by_alias=True,
         validate_by_name=True,
     )
@@ -33,7 +39,7 @@ class JSONStatBaseModel(BaseModel):
 class JSONStatSchema(RootModel):
     """JSON-stat response."""
 
-    root: Dataset | Dimension | Collection = Field(  # noqa: F821
+    root: Dataset | Dimension | Collection = Field(
         ...,
         discriminator="class_",
     )

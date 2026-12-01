@@ -151,7 +151,7 @@ Using UV (recommended):
 
 ```bash
 # Install with development dependencies
-uv sync --dev
+uv sync --extra dev
 
 # Run all tests
 uv run pytest -v
@@ -200,13 +200,16 @@ git clone https://github.com/ahmed-hassan19/jsonstat-validator.git
 cd jsonstat-validator
 
 # Install dependencies and create virtual environment
-uv sync --dev
+uv sync --extra dev
 
 # Run tests
 uv run pytest
 
 # Run linter
 uv run ruff check src/ tests/
+
+# Type-check the package source
+uv run --extra dev ty check
 ```
 
 **Using pip:**

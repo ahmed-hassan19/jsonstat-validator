@@ -20,7 +20,7 @@ git clone https://github.com/ahmed-hassan19/jsonstat-validator.git
 cd jsonstat-validator
 
 # Install with development dependencies
-uv sync --dev
+uv sync --extra dev
 
 # Install pre-commit hooks
 uv run pre-commit install
@@ -53,6 +53,7 @@ pre-commit install
 We use several tools to maintain code quality:
 
 - **Ruff** - Linting and formatting
+- **ty** - Type checking for the package source in `src/`
 - **Pytest** - Testing
 - **Pre-commit** - Automated checks before commits
 
@@ -67,6 +68,9 @@ uv run pytest --cov=jsonstat_validator
 
 # Run linter
 uv run ruff check src/ tests/
+
+# Run type checker
+uv run --extra dev ty check
 
 # Run formatter
 uv run ruff format src/ tests/
