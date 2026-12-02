@@ -6,6 +6,7 @@ from typing import Any
 import pytest
 
 from jsonstat_validator.models.dataset import Dataset
+from jsonstat_validator.models.link import ALLOWED_LINK_RELATIONS
 from jsonstat_validator.utils import JSONStatValidationError
 from jsonstat_validator.validator import validate_jsonstat
 
@@ -114,6 +115,17 @@ class TestDatasetInvalidCases:
         del data["dimension"]["time"]
         with pytest.raises(JSONStatValidationError):
             validate_jsonstat(data)
+
+    def test_invalid_link_relation_lists_allowed_types_sorted(self) -> None:
+        """Test that the allowed link relations are listed in a stable order."""
+        data = copy.deepcopy(MINIMAL_DATASET)
+        data["link"] = {"bogus": []}
+        with pytest.raises(JSONStatValidationError) as exc_info:
+            validate_jsonstat(data)
+        assert str(exc_info.value) == (
+            "Invalid link relation types: ['bogus']. "
+            f"Must be one of: {sorted(ALLOWED_LINK_RELATIONS)}"
+        )
 
 
 class TestDatasetTypeValidation:

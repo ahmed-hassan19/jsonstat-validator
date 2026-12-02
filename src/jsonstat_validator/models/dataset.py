@@ -9,7 +9,7 @@ from pydantic import AnyUrl, Field, field_validator, model_validator
 
 from jsonstat_validator.models.base import JSONStatBaseModel, JSONStatSchema
 from jsonstat_validator.models.dimension import DatasetDimension
-from jsonstat_validator.models.link import Link, LinkRelationType
+from jsonstat_validator.models.link import ALLOWED_LINK_RELATIONS, Link
 from jsonstat_validator.utils import JSONStatValidationError, is_valid_iso_date
 
 ValueType = list[float | int | str | None] | dict[str, float | int | str | None]
@@ -177,11 +177,10 @@ class Dataset(JSONStatBaseModel):
         if not isinstance(data, dict):
             return data
 
-        allowed_types = {e.value for e in LinkRelationType}
-        invalid_keys = [key for key in data if key not in allowed_types]
+        invalid_keys = [key for key in data if key not in ALLOWED_LINK_RELATIONS]
         if invalid_keys:
             raise JSONStatValidationError(
-                f"Invalid link relation types: {invalid_keys}. Must be one of: {allowed_types}"
+                f"Invalid link relation types: {invalid_keys}. Must be one of: {sorted(ALLOWED_LINK_RELATIONS)}"
             )
         return data
 

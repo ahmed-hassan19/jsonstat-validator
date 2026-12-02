@@ -36,7 +36,9 @@ def format_validation_errors(e: ValidationError) -> str:
         str: Formatted error message
     """
     errors = []
-    for error in e.errors():
+    for error in e.errors(
+        include_url=False, include_context=False, include_input=False
+    ):
         # Create a simplified error object without input and url fields
         loc = format_error_location(error["loc"])
         msg = error["msg"]
