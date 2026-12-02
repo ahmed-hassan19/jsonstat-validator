@@ -2,24 +2,6 @@
 
 ## [Unreleased]
 
-### Fixed
-
-- `Dataset` and `DatasetDimension` link relation errors now list the allowed relations in sorted order. They used to print a set, so the message changed between processes.
-
-### Performance
-
-- Build the allowed link relations once at import instead of on every validation. Validating the collection samples takes about 57% less time.
-- Compare category `index` and `label` keys without copying them into sets. Large categories such as us-labor validate about 6% faster.
-- Stop building unused error details when formatting validation errors. Inputs with many errors format about 16% faster.
-
-## v0.4.6 (2026-03-28)
-
-### Changed
-
-- Remove "at least one role must be provided" validation from `DatasetRole`. An empty `role` object is now valid.
-- Remove redundant (and buggy) duplicate dimension check from `DatasetRole` validator — the correct check on `Dataset.validate_role` already handles this.
-
-
 ## v0.4.6 (2026-03-28)
 
 ### Changed
