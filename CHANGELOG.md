@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- The `Collection` link relation error now lists the allowed relations, sorted. It used to stop at "Must be one of: " with nothing after it.
+
 ## v0.4.7 (2026-12-02)
 
 ### Fixed

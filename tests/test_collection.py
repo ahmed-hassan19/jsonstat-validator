@@ -5,6 +5,7 @@ import copy
 import pytest
 
 from jsonstat_validator.models.collection import Collection
+from jsonstat_validator.models.link import ALLOWED_LINK_RELATIONS
 from jsonstat_validator.utils import JSONStatValidationError
 from jsonstat_validator.validator import validate_jsonstat
 
@@ -85,6 +86,17 @@ class TestCollectionInvalidCases:
         collection["link"]["invalid_key"] = "invalid"
         with pytest.raises(JSONStatValidationError):
             validate_jsonstat(collection)
+
+    def test_invalid_link_relation_lists_allowed_types_sorted(self) -> None:
+        """Test that the error lists every allowed link relation in sorted order."""
+        collection = copy.deepcopy(MINIMAL_COLLECTION)
+        collection["link"]["bogus"] = []
+        with pytest.raises(JSONStatValidationError) as exc_info:
+            validate_jsonstat(collection)
+        assert str(exc_info.value) == (
+            "Invalid link relation types: ['bogus']. "
+            f"Must be one of: {sorted(ALLOWED_LINK_RELATIONS)}"
+        )
 
     def test_link_validation(self) -> None:
         """Test that invalid link structure fails validation."""
