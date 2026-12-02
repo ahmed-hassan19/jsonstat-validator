@@ -194,3 +194,16 @@ class TestCategoryInvalidCases:
         }
         with pytest.raises(JSONStatValidationError):
             validate_jsonstat(dimension)
+
+    def test_category_index_object_label_key_mismatch(self) -> None:
+        """Test that an index object whose keys differ from label fails validation."""
+        dimension = {
+            "version": "2.0",
+            "class": "dimension",
+            "category": {
+                "index": {"m": 0, "x": 1},
+                "label": {"m": "Male", "f": "Female"},
+            },
+        }
+        with pytest.raises(JSONStatValidationError, match="must have the same keys"):
+            validate_jsonstat(dimension)

@@ -4,7 +4,8 @@ import copy
 
 import pytest
 
-from jsonstat_validator.models.dimension import Dimension
+from jsonstat_validator.models.dimension import DatasetDimension, Dimension
+from jsonstat_validator.models.link import ALLOWED_LINK_RELATIONS
 from jsonstat_validator.utils import JSONStatValidationError
 from jsonstat_validator.validator import validate_jsonstat
 
@@ -239,3 +240,15 @@ class TestDimensionClassValues:
         data = {}  # No category or href
         with pytest.raises(JSONStatValidationError):
             DatasetDimension.model_validate(data)
+
+    def test_dataset_dimension_invalid_link_relation_lists_allowed_types_sorted(
+        self,
+    ) -> None:
+        """Test that DatasetDimension lists allowed link relations in a stable order."""
+        data = {"category": {"index": ["a"]}, "link": {"bogus": []}}
+        with pytest.raises(JSONStatValidationError) as exc_info:
+            DatasetDimension.model_validate(data)
+        assert str(exc_info.value) == (
+            "Invalid link relation types: ['bogus']. "
+            f"Must be one of: {sorted(ALLOWED_LINK_RELATIONS)}"
+        )

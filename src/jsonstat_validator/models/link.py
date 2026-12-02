@@ -171,3 +171,6 @@ class LinkRelationType(str, Enum):
     WEBMENTION = "webmention"
     WORKING_COPY = "working-copy"
     WORKING_COPY_OF = "working-copy-of"
+
+
+ALLOWED_LINK_RELATIONS = {relation.value for relation in LinkRelationType}

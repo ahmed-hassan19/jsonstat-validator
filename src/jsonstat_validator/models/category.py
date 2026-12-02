@@ -84,9 +84,9 @@ class Category(JSONStatBaseModel):
         # index, label: same keys if both are dictionaries
         if self.index and self.label and isinstance(self.label, dict):
             index_keys = (
-                set(self.index) if isinstance(self.index, list) else set(self.index)
+                self.index.keys() if isinstance(self.index, dict) else set(self.index)
             )
-            if index_keys != set(self.label):
+            if index_keys != self.label.keys():
                 raise JSONStatValidationError(
                     "`index` and `label` must have the same keys."
                 )
