@@ -86,7 +86,7 @@ class Collection(JSONStatBaseModel):
         invalid_keys = [key for key in data if key not in ALLOWED_LINK_RELATIONS]
         if invalid_keys:
             raise JSONStatValidationError(
-                f"Invalid link relation types: {invalid_keys}. Must be one of: "
+                f"Invalid link relation types: {invalid_keys}. Must be one of: {sorted(ALLOWED_LINK_RELATIONS)}"
             )
         return data
 
